@@ -134,26 +134,26 @@ We need to update our Maven Plugin with the **cloudhub2Deployment** section:
 			    <uri>https://eu1.anypoint.mulesoft.com</uri>
 			    <provider>MC</provider>
 			    <businessGroupId>${groupId}</businessGroupId>
-			    <environment>PROD</environment>
-			    <target>Cloudhub-EU-Central-1</target>
-			    <muleVersion>4.4.0</muleVersion>
-			    <server>LAB-CH2-Deployment</server>
-			    <applicationName>accounts-test-maven</applicationName>
-			    <replicas>1</replicas>
-			    <vCores>0.1</vCores>
+			    <environment>${environment}</environment>
+			    <target>${target}</target>
+			    <muleVersion>${runtineVersion}</muleVersion>
+			    <server>${cloudhubServer}</server>
+			    <applicationName>${appName}</applicationName>
+			    <replicas>${replicas}</replicas>
+			    <vCores>${vcores}</vCores>
 			    <connectedAppClientId>${clientId}</connectedAppClientId>
 			    <connectedAppClientSecret>${clientSecret}</connectedAppClientSecret> 
 			    <connectedAppGrantType>client_credentials</connectedAppGrantType>
 				    <deploymentSettings>
-					    <lastMileSecurity>true</lastMileSecurity>
-					    <forwardSslSession>false</forwardSslSession>
+					    <lastMileSecurity>${lmsecurity}</lastMileSecurity>
+					    <forwardSslSession>${sslSession}</forwardSslSession>
 				    </deploymentSettings>
 				    <properties>
-				    <mule.env>dev</mule.env>
+				    <mule.env>${mule.env}</mule.env>
 					    <anypoint.platform.base_uri>https://eu1.anypoint.mulesoft.com</anypoint.platform.base_uri>
-					    <anypoint.platform.client_id>2618af88f0ae458b973f6b7ea15a0d2b</anypoint.platform.client_id>
-					    <anypoint.platform.client_secret>A076eF4FF1A0497AAAD2e5CB8F6f0D86</anypoint.platform.client_secret>
-					    <anypoint.platform.analytics_base_uri>https://analytics-ingest.eu1.anypoint.mulesoft.com</anypoint.platform.analytics_base_uri>
+					    <anypoint.platform.client_id>${platform.clientId}</anypoint.platform.client_id>
+					    <anypoint.platform.client_secret>${platform.clientSecret}</anypoint.platform.client_secret>
+					    <anypoint.platform.analytics_base_uri>${platform.baseUri}</anypoint.platform.analytics_base_uri>
 				    </properties>
 		    </cloudhub2Deployment>
 	    </configuration>
