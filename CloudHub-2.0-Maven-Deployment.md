@@ -163,6 +163,10 @@ With this example we can see how the plugin configuration should look like in ou
 
 **NOTE:** If you want to deploy to a specific Business Unit, you have to change `<businessGroupId>${groupId}</businessGroupId>` and insert in the tags, the group Id of the Business Unit you want to deploy to!
 
+### Mule Maven Plugin Attributes
+
+*  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
+
 After we configured our Mule Maven Plugin and after we published our asset to exchange, we can finally deploy our application to CloudHub 2.0!
 To do so, we open the cmd in our project directory and we digit this command:
 
@@ -174,7 +178,4 @@ To do so, we open the cmd in our project directory and we digit this command:
 
 After this last step, our application should be correctly deployed to CloudHub 2.0!
 
-### Mule Maven Plugin Attributes
-
-*  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
 
