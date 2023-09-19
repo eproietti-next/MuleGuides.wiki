@@ -173,3 +173,8 @@ To do so, we open the cmd in our project directory and we digit this command:
     mvn clean deploy -DmuleDeploy -DgroupId=$(username)
 
 After this last step, our application should be correctly deployed to CloudHub 2.0!
+
+### Mule Maven Plugin Attributes
+
+*  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
+
