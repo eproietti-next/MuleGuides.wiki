@@ -67,10 +67,10 @@ The following example shows how to publish a Mule 4 asset such as an application
 	
 
 		<repository>
-			<id>anypoint-exchange-v3</id>
-			<name>Anypoint Exchange</name>
-			<url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/${project.groupId}/maven</url>
-			<layout>default</layout>
+		   <id>anypoint-exchange-v3</id>
+		   <name>Anypoint Exchange</name>
+		   <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/${project.groupId}/maven</url>
+		   <layout>default</layout>
 		</repository>
 
 3. We need to add the Maven Facade v3 (use your organization Id in the url). 
@@ -78,13 +78,15 @@ The following example shows how to publish a Mule 4 asset such as an application
 
 		    ...
 		    <distributionManagement>  
-			    <repository> 
-				    <id>anypoint-exchange-v3</id> 
-				    <name>Corporate Repository</name>  
-				    <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/ORGANIZATION_ID/maven</url>  <layout>default</layout> 
-			    </repository> 
+		       <repository> 
+			  <id>anypoint-exchange-v3</id> 
+		          <name>Corporate Repository</name>  
+			  <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/ORGANIZATION_ID/maven</url>  
+                          <layout>default</layout> 
+		        </repository> 
 		    </distributionManagement> 
 		    ...
+
 4. To be able to publish an asset to Exchange we need to update our .m2/settings.xml file:
 	
 
@@ -101,7 +103,7 @@ The following example shows how to publish a Mule 4 asset such as an application
 		     <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
 	      </server>
 	    </servers>
-		</settings>
+           </settings>
 		
 	As we can see in this example, we need two servers: 
 	1. **anypoint-exchange-v3** is needed to publish the asset to exchgange 
