@@ -141,11 +141,11 @@ We need to update our Maven Plugin with the **cloudhub2Deployment** section:
 			    <applicationName>${appName}</applicationName>
 			    <replicas>${replicas}</replicas>
 			    <vCores>${vcores}</vCores>
-			    <connectedAppClientId>${clientId}</connectedAppClientId>
-			    <connectedAppClientSecret>${clientSecret}</connectedAppClientSecret> 
+			    <connectedAppClientId>${appClientId}</connectedAppClientId>
+			    <connectedAppClientSecret>${appClientSecret}</connectedAppClientSecret> 
 			    <connectedAppGrantType>client_credentials</connectedAppGrantType>
 				    <deploymentSettings>
-					    <lastMileSecurity>${lmsecurity}</lastMileSecurity>
+					    <lastMileSecurity>${lmSecurity}</lastMileSecurity>
 					    <forwardSslSession>${sslSession}</forwardSslSession>
 				    </deploymentSettings>
 				    <properties>
