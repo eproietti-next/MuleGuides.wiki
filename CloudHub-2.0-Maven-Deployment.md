@@ -46,7 +46,8 @@ Go to Anypoint Platform, in the Access Management navigation menu, click Connect
 3. Add the following Scopes to your App: *Create Applications, Delete Applications, Manage Application Data, Read Applications, View Environments, View Organization, Exchange Creator, Exchange Administrator and Exchange Contributor*.
 4. Review the configurations and save your App.
 
-![enter image description here](https://i.ibb.co/yBzS4CB/Screenshot-2023-09-19-at-16-22-52.png)
+![](https://i.ibb.co/yBzS4CB/Screenshot-2023-09-19-at-16-22-52.png)
+
 
 ## Publish an Asset to Exchange Using Maven
 
