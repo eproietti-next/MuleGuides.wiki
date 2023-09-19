@@ -1,0 +1,174 @@
+# Deploy to CloudHub 2.0 with Mule Maven Plugin
+
+This guide, is designed for deploying applications to CloudHub 2.0 through the **Connected Apps**. In order to use the *Mule Maven Plugin* and deploy, some **requirements** must be met:
+
+ - The Mule Maven Plugin (version 3.8.6 or more) is added to your project. 
+ - The application is already published in Exchange 
+ - The Mule Maven Facade API (v3) is added as a repository in the distribution management section of your project’s POM file.
+
+In the course of this guide we will see how to implement these requirements.
+
+## Adding Mule Maven Plugin to your project
+
+Before you can perform any operations, you must add the Mule Maven plugin to your project.
+To add the Mule Maven plugin, you need to add its maven dependency to the project's pom.xml:
+
+> NOTE: In order to deploy you asset to exchange, you need only a few
+> parameters:
+
+```xml
+<plugin>
+  <groupId>org.mule.tools.maven</groupId>
+  <artifactId>mule-maven-plugin</artifactId>
+  <version>3.7.1</version>
+  <extensions>true</extensions>
+</plugin>
+```
+You also need to configure the plug-in repository:
+
+```xml
+<pluginRepositories>
+  <pluginRepository>
+    <id>mule-public</id>
+    <url>https://repository.mulesoft.org/nexus/content/repositories/releases</url>
+  </pluginRepository>
+</pluginRepositories>
+```
+
+## Create a Connected App
+
+The Connected Apps feature enables you to integrate external applications with Anypoint Platform by providing access to those applications without sharing your user credentials. For our deployment we need to create a Connected App.
+
+Go to Anypoint Platform, in the Access Management navigation menu, click Connected Apps:
+
+1. Click Create App.
+2. Give a name to your App and in the Type field, select App acts on its own behalf (client credentials).
+3. Add the following Scopes to your App: *Create Applications, Delete Applications, Manage Application Data, Read Applications, View Environments, View Organization, Exchange Creator, Exchange Administrator and Exchange Contributor*.
+4. Review the configurations and save your App.
+
+![](https://blogs.infomentum.com/hs-fs/hubfs/create%20app-1.png?width=1344&height=1598&name=create%20app-1.png)
+***TO-DO: inserire sreen corretto!
+
+## Publish an Asset to Exchange Using Maven
+
+If you are trying to publish an Asset to Exchange using Maven you have to:
+- Include the required plugin `org.mule.tools.maven.mule-maven-plugin` in your POM file.
+-  Do not include the plugin `org.apache.maven.plugins.maven-deploy-plugin` in your POM file or settings file, because it is not compatible with the required plugin.
+
+The following example shows how to publish a Mule 4 asset such as an application, example, or template.
+
+ 1. In your project’s POM file, set  `groupId`  to your organization ID:
+        
+         ...
+         <groupId>ORGANIZATION_ID</groupId>
+         ...
+
+2. It's important to import exchange-v3 repository to our project: 
+	
+
+		<repository>
+		<id>anypoint-exchange-v3</id>
+		<name>Anypoint Exchange</name>
+		<url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/${project.groupId}/maven</url>
+		<layout>default</layout>
+		</repository>
+
+3. We need to add the Maven Facade v3 (use your organization Id in the url). 
+**IMPORTANT:** We need to use the same `<id>`  as the exchange v3 repository!
+
+		    ...
+		    <distributionManagement>  
+		    <repository> 
+		    <id>anypoint-exchange-v3</id> 
+		    <name>Corporate Repository</name>  
+		    <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/ORGANIZATION_ID/maven</url>  <layout>default</layout> 
+		    </repository> 
+		    </distributionManagement> 
+		    ...
+4. To be able to publish an asset to Exchange we need to update our .m2/settings.xml file:
+	
+
+	   <settings>
+	    <servers>
+	      <server>
+		    <id>anypoint-exchange-v3</id>
+		    <username>~~~Client~~~</username>
+		    <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
+		  </server>
+	      <server>
+	      <id>LAB-CH2-Deployment</id>
+	      <username>~~~Client~~~</username>
+	      <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
+	      </server>
+	    </servers>
+		</settings>
+		
+	As we can see in this example, we need two servers: 
+	1. **anypoint-exchange-v3** is needed to publish the asset to exchgange 
+	2.  **LAB-CH2-Deployment** is our Connected App that we need to make the deployment to CloudHub 2.0. 
+
+As you can see, only the **id** is different, we are using clientId and clientSecret from our connected App.
+
+5. Last step to publish our asset is by cmd! We need to open our project folder and digit the command:
+	
+
+	    mvn clean deploy
+	
+	This will publish the asset to exchange and after this last step, we are almost ready to deploy our applicatio to CloudHub 2.0
+
+
+## Deploy to CloudHub 2.0
+
+Before we can deploy our application to cloudhub 2.0 there are a few more steps to complete!
+We need to update our Maven Plugin with the **cloudhub2Deployment** section:
+
+    <plugin>
+		<groupId>org.mule.tools.maven</groupId>
+		<artifactId>mule-maven-plugin</artifactId>
+		<version>3.8.6</version>
+		<extensions>true</extensions>
+	    <configuration>
+		    <classifier>mule-application</classifier>
+		    <cloudhub2Deployment>
+			    <uri>https://eu1.anypoint.mulesoft.com</uri>
+			    <provider>MC</provider>
+			    <businessGroupId>${groupId}</businessGroupId>
+			    <environment>PROD</environment>
+			    <target>Cloudhub-EU-Central-1</target>
+			    <muleVersion>4.4.0</muleVersion>
+			    <server>LAB-CH2-Deployment</server>
+			    <applicationName>accounts-test-maven</applicationName>
+			    <replicas>1</replicas>
+			    <vCores>0.1</vCores>
+			    <connectedAppClientId>${clientId}</connectedAppClientId>
+			    <connectedAppClientSecret>${clientSecret}</connectedAppClientSecret> 
+			    <connectedAppGrantType>client_credentials</connectedAppGrantType>
+				    <deploymentSettings>
+					    <lastMileSecurity>true</lastMileSecurity>
+					    <forwardSslSession>false</forwardSslSession>
+				    </deploymentSettings>
+				    <properties>
+				    <mule.env>dev</mule.env>
+					    <anypoint.platform.base_uri>https://eu1.anypoint.mulesoft.com</anypoint.platform.base_uri>
+					    <anypoint.platform.client_id>2618af88f0ae458b973f6b7ea15a0d2b</anypoint.platform.client_id>
+					    <anypoint.platform.client_secret>A076eF4FF1A0497AAAD2e5CB8F6f0D86</anypoint.platform.client_secret>
+					    <anypoint.platform.analytics_base_uri>https://analytics-ingest.eu1.anypoint.mulesoft.com</anypoint.platform.analytics_base_uri>
+				    </properties>
+		    </cloudhub2Deployment>
+	    </configuration>
+    </plugin>
+
+With this example we can see how the plugin configuration should look like in our pom.xml, for more informations about the plug-in we suggest to take a look at the official [Documentation](https://docs.mulesoft.com/mule-runtime/4.4/deploy-to-cloudhub-2). 
+
+**NOTE:** If you want to deploy to a specific Business Unit, you have to change `<businessGroupId>${groupId}</businessGroupId>` and insert in the tags, the group Id of the Business Unit you want to deploy to!
+
+After we configured our Mule Maven Plugin and after we published our asset to exchange, we can finally deploy our application to CloudHub 2.0!
+To do so, we open the cmd in our project directory and we digit this command:
+
+    mvn clean deploy -DmuleDeploy
+
+**IMPORTANT:**  If we used some placeholders in our plug-in configuration we will have to add the values in our cmd command! For example if we have to specify the ${groupId}:
+
+    mvn clean deploy -DmuleDeploy -DgroupId=$(username)
+
+After this last step, our application should be correctly deployed to CloudHub 2.0!
