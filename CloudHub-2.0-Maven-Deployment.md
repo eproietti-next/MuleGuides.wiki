@@ -83,7 +83,7 @@ The following example shows how to publish a Mule 4 asset such as an application
 		          <name>Corporate Repository</name>  
 			  <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/ORGANIZATION_ID/maven</url>  
                           <layout>default</layout> 
-		        </repository> 
+		       </repository> 
 		    </distributionManagement> 
 		    ...
 
