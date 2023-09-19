@@ -167,6 +167,8 @@ With this example we can see how the plugin configuration should look like in ou
 
 *  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
 
+### Maven Deployment Commands
+
 After we configured our Mule Maven Plugin and after we published our asset to exchange, we can finally deploy our application to CloudHub 2.0!
 To do so, we open the cmd in our project directory and we digit this command:
 
