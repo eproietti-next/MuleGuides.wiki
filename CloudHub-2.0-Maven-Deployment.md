@@ -76,14 +76,14 @@ The following example shows how to publish a Mule 4 asset such as an application
 3. We need to add the Maven Facade v3 (use your organization Id in the url). 
 **IMPORTANT:** We need to use the same `<id>`  as the exchange v3 repository!
 
-   `<distributionManagement>
+   `       <distributionManagement>
 		<repository>
 			<id>anypoint-exchange-v3</id>
 			<name>Anypoint Exchange</name>
 			<url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/${project.groupId}/maven</url>
 			<layout>default</layout>
 		</repository>
-    </distributionManagement>`
+           </distributionManagement>`
 
 4. To be able to publish an asset to Exchange we need to update our .m2/settings.xml file:
 	
