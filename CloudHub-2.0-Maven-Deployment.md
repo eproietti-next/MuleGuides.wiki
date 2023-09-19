@@ -91,9 +91,9 @@ The following example shows how to publish a Mule 4 asset such as an application
 	   <settings>
 	    <servers>
 	      <server>
-			  <id>anypoint-exchange-v3</id>
-			  <username>~~~Client~~~</username>
-			  <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
+		     <id>anypoint-exchange-v3</id>
+		     <username>~~~Client~~~</username>
+		     <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
 		  </server>
 	      <server>
 		     <id>LAB-CH2-Deployment</id>
