@@ -133,27 +133,27 @@ We need to update our Maven Plugin with the **cloudhub2Deployment** section:
 		    <cloudhub2Deployment>
 			    <uri>https://eu1.anypoint.mulesoft.com</uri>
 			    <provider>MC</provider>
-			    <businessGroupId>${groupId}</businessGroupId>
-			    <environment>${environment}</environment>
-			    <target>${target}</target>
-			    <muleVersion>${runtineVersion}</muleVersion>
-			    <server>${cloudhubServer}</server>
-			    <applicationName>${appName}</applicationName>
-			    <replicas>${replicas}</replicas>
-			    <vCores>${vcores}</vCores>
-			    <connectedAppClientId>${appClientId}</connectedAppClientId>
-			    <connectedAppClientSecret>${appClientSecret}</connectedAppClientSecret> 
+			    <businessGroupId>${business.groupId}</businessGroupId>
+			    <environment>${cloudhub.environment}</environment>
+			    <target>${cloudhub.target}</target>
+			    <muleVersion>${runtine.version}</muleVersion>
+			    <server>${maven.server}</server>
+			    <applicationName>${cloudhub.appname}</applicationName>
+			    <replicas>${cloudhub.replicas}</replicas>
+			    <vCores>${cloudhub.vcores}</vCores>
+			    <connectedAppClientId>${connectedapp.clientid}</connectedAppClientId>
+			    <connectedAppClientSecret>${connectedapp.clientsecret}</connectedAppClientSecret> 
 			    <connectedAppGrantType>client_credentials</connectedAppGrantType>
 				    <deploymentSettings>
-					    <lastMileSecurity>${lmSecurity}</lastMileSecurity>
-					    <forwardSslSession>${sslSession}</forwardSslSession>
+					    <lastMileSecurity>true</lastMileSecurity>
+					    <forwardSslSession>false</forwardSslSession>
 				    </deploymentSettings>
 				    <properties>
 				    <mule.env>${mule.env}</mule.env>
-					    <anypoint.platform.base_uri>https://eu1.anypoint.mulesoft.com</anypoint.platform.base_uri>
-					    <anypoint.platform.client_id>${platform.clientId}</anypoint.platform.client_id>
-					    <anypoint.platform.client_secret>${platform.clientSecret}</anypoint.platform.client_secret>
-					    <anypoint.platform.analytics_base_uri>${platform.baseUri}</anypoint.platform.analytics_base_uri>
+					    <anypoint.platform.base_uri>${anypoint.platform.base_uri}</anypoint.platform.base_uri>
+					    <anypoint.platform.client_id>${anypoint.platform.client_id}</anypoint.platform.client_id>
+					    <anypoint.platform.client_secret>${anypoint.platform.client_secret}</anypoint.platform.client_secret>
+					    <anypoint.platform.analytics_base_uri>${anypoint.platform.analytics_base_uri>}</anypoint.platform.analytics_base_uri>
 				    </properties>
 		    </cloudhub2Deployment>
 	    </configuration>
