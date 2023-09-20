@@ -1,3 +1,5 @@
+### mule2-deploy
+
 # Deploy to CloudHub 2.0 with Mule Maven Plugin
 
 This guide, is designed for deploying applications to CloudHub 2.0 through the **Connected Apps**. In order to use the *Mule Maven Plugin* and deploy, some **requirements** must be met:
@@ -13,8 +15,7 @@ In the course of this guide we will see how to implement these requirements.
 Before you can perform any operations, you must add the Mule Maven plugin to your project.
 To add the Mule Maven plugin, you need to add its maven dependency to the project's pom.xml:
 
-> NOTE: In order to deploy you asset to exchange, you need only a few
-> parameters:
+In order to deploy you asset to exchange, you need only a few parameters:
 
 ```xml
 <plugin>
@@ -45,6 +46,8 @@ Go to Anypoint Platform, in the Access Management navigation menu, click Connect
 2. Give a name to your App and in the Type field, select App acts on its own behalf (client credentials).
 3. Add the following Scopes to your App: *Create Applications, Delete Applications, Manage Application Data, Read Applications, View Environments, View Organization, Exchange Creator, Exchange Administrator and Exchange Contributor*.
 4. Review the configurations and save your App.
+
+
 
 ![](https://i.ibb.co/yBzS4CB/Screenshot-2023-09-19-at-16-22-52.png)
 
@@ -94,12 +97,12 @@ The following example shows how to publish a Mule 4 asset such as an application
 	      <server>
 		     <id>anypoint-exchange-v3</id>
 		     <username>~~~Client~~~</username>
-		     <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
+		     <password>{connected-app-client-id}~?~{connected-app-client-secret}</password>
 		  </server>
 	      <server>
 		     <id>LAB-CH2-Deployment</id>
 		     <username>~~~Client~~~</username>
-		     <password>c440a0bdd3494d4bafa6fb082cdf556b~?~fac4De9085A04DF981B05030DeC56B45</password>
+		     <password>{connected-app-client-id}~?~{connected-app-client-secret}</password>
 	      </server>
 	    </servers>
            </settings>
@@ -124,60 +127,54 @@ Before we can deploy our application to cloudhub 2.0 there are a few more steps 
 We need to update our Maven Plugin with the **cloudhub2Deployment** section:
 
     <plugin>
-		<groupId>org.mule.tools.maven</groupId>
-		<artifactId>mule-maven-plugin</artifactId>
-		<version>3.8.6</version>
-		<extensions>true</extensions>
+        <groupId>org.mule.tools.maven</groupId>
+        <artifactId>mule-maven-plugin</artifactId>
+        <version>3.8.6</version>
+        <extensions>true</extensions>
 	    <configuration>
-		    <classifier>mule-application</classifier>
-		    <cloudhub2Deployment>
-			    <uri>https://eu1.anypoint.mulesoft.com</uri>
-			    <provider>MC</provider>
-			    <businessGroupId>${business.groupId}</businessGroupId>
-			    <environment>${cloudhub.environment}</environment>
-			    <target>${cloudhub.target}</target>
-			    <muleVersion>${runtine.version}</muleVersion>
-			    <server>${maven.server}</server>
-			    <applicationName>${cloudhub.appname}</applicationName>
-			    <replicas>${cloudhub.replicas}</replicas>
-			    <vCores>${cloudhub.vcores}</vCores>
-			    <connectedAppClientId>${connectedapp.clientid}</connectedAppClientId>
-			    <connectedAppClientSecret>${connectedapp.clientsecret}</connectedAppClientSecret> 
-			    <connectedAppGrantType>client_credentials</connectedAppGrantType>
-				    <deploymentSettings>
-					    <lastMileSecurity>true</lastMileSecurity>
-					    <forwardSslSession>false</forwardSslSession>
-				    </deploymentSettings>
-				    <properties>
-				    <mule.env>${mule.env}</mule.env>
-					    <anypoint.platform.base_uri>${anypoint.platform.base_uri}</anypoint.platform.base_uri>
-					    <anypoint.platform.client_id>${anypoint.platform.client_id}</anypoint.platform.client_id>
-					    <anypoint.platform.client_secret>${anypoint.platform.client_secret}</anypoint.platform.client_secret>
-					    <anypoint.platform.analytics_base_uri>${anypoint.platform.analytics_base_uri>}</anypoint.platform.analytics_base_uri>
-				    </properties>
-		    </cloudhub2Deployment>
-	    </configuration>
+        <classifier>mule-application</classifier>
+            <cloudhub2Deployment>
+                <uri>https://eu1.anypoint.mulesoft.com</uri>
+                <provider>MC</provider>
+                <businessGroupId>${business.groupId}</businessGroupId>
+                <environment>${cloudhub.environment}</environment>
+                <target>${cloudhub.target}</target>
+                <muleVersion>${runtine.version}</muleVersion>
+                <server>${maven.server}</server>
+                <applicationName>${cloudhub.appname}</applicationName>
+                <replicas>${cloudhub.replicas}</replicas>
+                <vCores>${cloudhub.vcores}</vCores>
+                <connectedAppClientId>${connectedapp.clientid}</connectedAppClientId>
+                <connectedAppClientSecret>${connectedapp.clientsecret}</connectedAppClientSecret> 
+                <connectedAppGrantType>client_credentials</connectedAppGrantType>
+                    <deploymentSettings>
+                        <lastMileSecurity>true</lastMileSecurity>
+                        <forwardSslSession>false</forwardSslSession>
+                    </deploymentSettings>
+                    <properties>
+                    <mule.env>${mule.env}</mule.env>
+                        <anypoint.platform.base_uri>${anypoint.platform.base_uri}</anypoint.platform.base_uri>
+                        <anypoint.platform.client_id>${anypoint.platform.client_id}</anypoint.platform.client_id>
+                        <anypoint.platform.client_secret>${anypoint.platform.client_secret}</anypoint.platform.client_secret>
+                        <anypoint.platform.analytics_base_uri>${anypoint.platform.analytics_base_uri>}</anypoint.platform.analytics_base_uri>
+                    </properties>
+                    <integrations>
+                        <services>
+                            <objectStoreV2>
+                            <enabled>true</enabled>
+                            </objectStoreV2>
+                        </services>
+                    </integrations>
+	     </cloudhub2Deployment>
+	  </configuration>
     </plugin>
 
 With this example we can see how the plugin configuration should look like in our pom.xml, for more informations about the plug-in we suggest to take a look at the official [Documentation](https://docs.mulesoft.com/mule-runtime/4.4/deploy-to-cloudhub-2). 
 
-**NOTE:** If you want to deploy to a specific Business Unit, you have to change `<businessGroupId>${groupId}</businessGroupId>` and insert in the tags, the group Id of the Business Unit you want to deploy to!
-
-### Mule Maven Plugin Attributes
-
 *  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
 
-* Object Store v2: To integrate Object Store v2, we need to add this parameters to our plug-in:
 
-
-		  <integrations>
-		      <services>
-		        <objectStoreV2>
-		          <enabled>true</enabled>
-		        </objectStoreV2>
-		      </services>
-		     </integrations>
-
+**IMPORTANT:** If you want to deploy to a specific Business Unit, you have to change `<businessGroupId>${groupId}</businessGroupId>` and insert in the tags, the group Id of the Business Unit you want to deploy to!
 
 ### Maven Deployment Commands
 
