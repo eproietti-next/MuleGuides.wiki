@@ -167,6 +167,15 @@ With this example we can see how the plugin configuration should look like in ou
 
 *  Target: Defines the regions and if it is private space or shared space, [Regions and DNS records](https://docs.mulesoft.com/cloudhub-2/ch2-architecture#regions-and-dns-records)
 
+* Object Store v2: To integrate Object Store v2, we need to add this parameters to our plug-in:
+   `<integrations>
+  <services>
+    <objectStoreV2>
+      <enabled>true</enabled>
+    </objectStoreV2>
+  </services>
+</integrations>`
+
 ### Maven Deployment Commands
 
 After we configured our Mule Maven Plugin and after we published our asset to exchange, we can finally deploy our application to CloudHub 2.0!
