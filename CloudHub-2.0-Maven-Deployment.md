@@ -170,13 +170,13 @@ With this example we can see how the plugin configuration should look like in ou
 * Object Store v2: To integrate Object Store v2, we need to add this parameters to our plug-in:
 
 
-		 `<integrations>
+		  <integrations>
 		      <services>
 		        <objectStoreV2>
 		          <enabled>true</enabled>
 		        </objectStoreV2>
 		      </services>
-		     </integrations>`
+		     </integrations>
 
 
 ### Maven Deployment Commands
