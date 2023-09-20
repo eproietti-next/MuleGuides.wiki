@@ -176,7 +176,7 @@ To do so, we open the cmd in our project directory and we digit this command:
 
 **IMPORTANT:**  If we used some placeholders in our plug-in configuration we will have to add the values in our cmd command! For example if we have to specify the ${groupId}:
 
-    mvn clean deploy -DmuleDeploy -Dbusiness.groupid={business-group-id} -Dcloudhub.environment={business-group-environment} -Dtarget={target} -Druntime.version={mule-version} -Dmaven.server={maven-server} -Dcloudhub.appName={app-name} -Dcloudhub.replicas=1 -Dcloudhub.vcores=0.1 -Dconnectedapp.clientid{connected-app-clientid} -Dconnectedapp.clientsecret={connected-app-client-secret} -Dmule.env={mule-env} -Danypoint.platform.base_uri={base-uri} -Danypoint.platform.client_id={client-id} -D anypoint.platform.client_secret={client-secret} -Danypoint.platform.analytics_base_uri={analytics-base-uri}
+   `  mvn clean deploy -DmuleDeploy -Dbusiness.groupid={business-group-id} -Dcloudhub.environment={business-group-environment} -Dtarget={target} -Druntime.version={mule-version} -Dmaven.server={maven-server} -Dcloudhub.appName={app-name} -Dcloudhub.replicas=1 -Dcloudhub.vcores=0.1 -Dconnectedapp.clientid{connected-app-clientid} -Dconnectedapp.clientsecret={connected-app-client-secret} -Dmule.env={mule-env} -Danypoint.platform.base_uri={base-uri} -Danypoint.platform.client_id={client-id} -D anypoint.platform.client_secret={client-secret} -Danypoint.platform.analytics_base_uri={analytics-base-uri}`
 
 After this last step, our application should be correctly deployed to CloudHub 2.0!
 
